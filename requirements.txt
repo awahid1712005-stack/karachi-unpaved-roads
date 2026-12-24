@@ -1,0 +1,12 @@
+osmnx==2.0.7
+geopandas
+shapely
+numpy
+pandas
+scipy
+scikit-learn
+lightgbm==4.6.0
+earthengine-api
+folium==0.20.0
+matplotlib
+pyarrow
