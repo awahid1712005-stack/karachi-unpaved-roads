@@ -54,6 +54,26 @@ Removing satellite features costs the most (AUPRC 0.731 to 0.607), followed by n
 
 ![Paved and unpaved labels in OSM](figures/label_map.png)
 
+## Results files
+
+All numbers and figures above come from the files in [`results/`](results):
+
+| File | Contents |
+|---|---|
+| `headline_2km.csv` | AUPRC, ROC AUC, lift and top-1% / top-5% precision and recall for each model, tested on held-out 2 km areas |
+| `cv_2km.csv`, `cv_500m.csv`, `cv_street.csv` | Per-fold results for the three test designs (2 km areas, 500 m gaps, street-level gaps) |
+| `design_comparison.csv` | How much each easier test design overstates AUPRC |
+| `hop_profiles.csv` | Junction steps from test roads (and real untagged roads) to the nearest known label |
+| `ablation_2km.csv`, `ablation/` | AUPRC with each feature group removed, summary and per fold |
+| `feature_importance.csv` | LightGBM feature importance |
+| `karachi_headline_numbers.csv` | The summary figures in the results table above |
+| `karachi_top1pct_map.html` | Interactive map of the top 1% most likely unpaved roads. Download it and open it in a browser |
+
+The full ranking of all 230,414 untagged minor roads (`karachi_untagged_ranked.csv`, 56 MB, with
+rank, OSM way ID, score, and links to each road on OpenStreetMap and satellite imagery) is attached to the
+[v1.0 release](https://github.com/awahid1712005-stack/karachi-unpaved-roads/releases/tag/v1.0)
+because it is too large for the repository.
+
 ## Running the notebooks
 
 The notebooks run in Google Colab and read and write data in a Google Drive folder (`karachi_unpaved_roads/`). Run them in order. Notebook 2 needs a Google Earth Engine account: set `EE_PROJECT` to your own registered Earth Engine project ID. The Earth Engine export is split into 61 tasks of 5,000 segments.
@@ -67,3 +87,8 @@ Road network © OpenStreetMap contributors (ODbL). Copernicus Sentinel-2, NOAA V
 ## Author
 
 Abdul Wahid, Electrical Engineering, NUST SEECS, Islamabad.
+
+## License
+
+Code and notebooks: MIT, see [LICENSE](LICENSE). The ranked road list and maps are derived from
+OpenStreetMap data and are available under the Open Database License (ODbL).

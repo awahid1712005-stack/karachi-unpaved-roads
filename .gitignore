@@ -1,6 +1,7 @@
 .ipynb_checkpoints/
 __pycache__/
 data/
-results/
 *.parquet
 *.graphml
+*.graphml.xml
+results/karachi_untagged_ranked.csv*

@@ -1,0 +1,20 @@
+,value
+labelled minor roads,47265
+unpaved share (labelled),0.0384
+untagged minor roads,230414
+"median steps to nearest label, real untagged roads",7.0
+"median steps, 2 km test roads",7.0
+final model,LightGBM + neighbour labels
+"AUPRC, final model",0.746
+lift over random,19.4
+"ROC AUC, final model",0.949
+precision in top 1% (held-out tagged roads),0.977
+precision in top 5% (held-out tagged roads),0.558
+"AUPRC, road type only",0.095
+"AUPRC, logistic regression",0.538
+"AUPRC, label propagation",0.572
+"AUPRC, LightGBM (road features)",0.731
+folds where neighbour labels helped,9 of 15
+"sign test p-value, neighbour labels",0.607
+largest overstatement by an easier design,0.233
+largest AUPRC drop from removing a feature group,satellite (-0.125)
